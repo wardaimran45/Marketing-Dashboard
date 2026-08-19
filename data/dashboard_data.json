@@ -1,0 +1,1640 @@
+{
+  "generated_at": "2026-08-19 03:42",
+  "is_sample_data": true,
+  "kpis": {
+    "brand": "Summit Bars",
+    "latest_month": "August 2026",
+    "share_latest": 34.3,
+    "share_mom_delta_pts": 0.5,
+    "share_yoy_delta_pts": 9.5,
+    "share_since_start_pts": 16.1,
+    "units_latest": 105152,
+    "units_mom_pct": -2.6,
+    "units_yoy_pct": 58.6,
+    "revenue_latest": 245840.0,
+    "revenue_mom_pct": -3.3,
+    "rank_latest": 1,
+    "rank_yr_ago": 1,
+    "became_category_leader": "August 2025",
+    "became_category_leader_key": "2025-08",
+    "overtook_brand": "PowerPeak",
+    "n_brands": 5
+  },
+  "share_series": {
+    "IronFuel": [
+      {
+        "month": "2024-09",
+        "share": 28.3
+      },
+      {
+        "month": "2024-10",
+        "share": 28.0
+      },
+      {
+        "month": "2024-11",
+        "share": 25.2
+      },
+      {
+        "month": "2024-12",
+        "share": 25.8
+      },
+      {
+        "month": "2025-01",
+        "share": 28.8
+      },
+      {
+        "month": "2025-02",
+        "share": 26.3
+      },
+      {
+        "month": "2025-03",
+        "share": 26.8
+      },
+      {
+        "month": "2025-04",
+        "share": 26.2
+      },
+      {
+        "month": "2025-05",
+        "share": 24.6
+      },
+      {
+        "month": "2025-06",
+        "share": 25.0
+      },
+      {
+        "month": "2025-07",
+        "share": 22.0
+      },
+      {
+        "month": "2025-08",
+        "share": 24.7
+      },
+      {
+        "month": "2025-09",
+        "share": 24.5
+      },
+      {
+        "month": "2025-10",
+        "share": 23.6
+      },
+      {
+        "month": "2025-11",
+        "share": 23.2
+      },
+      {
+        "month": "2025-12",
+        "share": 24.5
+      },
+      {
+        "month": "2026-01",
+        "share": 22.7
+      },
+      {
+        "month": "2026-02",
+        "share": 22.7
+      },
+      {
+        "month": "2026-03",
+        "share": 22.6
+      },
+      {
+        "month": "2026-04",
+        "share": 19.5
+      },
+      {
+        "month": "2026-05",
+        "share": 22.1
+      },
+      {
+        "month": "2026-06",
+        "share": 19.1
+      },
+      {
+        "month": "2026-07",
+        "share": 19.3
+      },
+      {
+        "month": "2026-08",
+        "share": 19.1
+      }
+    ],
+    "PowerPeak": [
+      {
+        "month": "2024-09",
+        "share": 22.7
+      },
+      {
+        "month": "2024-10",
+        "share": 21.7
+      },
+      {
+        "month": "2024-11",
+        "share": 22.8
+      },
+      {
+        "month": "2024-12",
+        "share": 24.1
+      },
+      {
+        "month": "2025-01",
+        "share": 21.3
+      },
+      {
+        "month": "2025-02",
+        "share": 22.5
+      },
+      {
+        "month": "2025-03",
+        "share": 22.1
+      },
+      {
+        "month": "2025-04",
+        "share": 24.3
+      },
+      {
+        "month": "2025-05",
+        "share": 22.2
+      },
+      {
+        "month": "2025-06",
+        "share": 23.3
+      },
+      {
+        "month": "2025-07",
+        "share": 24.2
+      },
+      {
+        "month": "2025-08",
+        "share": 20.5
+      },
+      {
+        "month": "2025-09",
+        "share": 24.8
+      },
+      {
+        "month": "2025-10",
+        "share": 21.5
+      },
+      {
+        "month": "2025-11",
+        "share": 22.0
+      },
+      {
+        "month": "2025-12",
+        "share": 22.7
+      },
+      {
+        "month": "2026-01",
+        "share": 23.7
+      },
+      {
+        "month": "2026-02",
+        "share": 22.8
+      },
+      {
+        "month": "2026-03",
+        "share": 22.9
+      },
+      {
+        "month": "2026-04",
+        "share": 22.8
+      },
+      {
+        "month": "2026-05",
+        "share": 21.1
+      },
+      {
+        "month": "2026-06",
+        "share": 22.5
+      },
+      {
+        "month": "2026-07",
+        "share": 22.2
+      },
+      {
+        "month": "2026-08",
+        "share": 21.5
+      }
+    ],
+    "Summit Bars": [
+      {
+        "month": "2024-09",
+        "share": 18.2
+      },
+      {
+        "month": "2024-10",
+        "share": 18.7
+      },
+      {
+        "month": "2024-11",
+        "share": 18.4
+      },
+      {
+        "month": "2024-12",
+        "share": 18.2
+      },
+      {
+        "month": "2025-01",
+        "share": 19.1
+      },
+      {
+        "month": "2025-02",
+        "share": 19.7
+      },
+      {
+        "month": "2025-03",
+        "share": 18.7
+      },
+      {
+        "month": "2025-04",
+        "share": 20.2
+      },
+      {
+        "month": "2025-05",
+        "share": 22.8
+      },
+      {
+        "month": "2025-06",
+        "share": 23.6
+      },
+      {
+        "month": "2025-07",
+        "share": 22.8
+      },
+      {
+        "month": "2025-08",
+        "share": 24.8
+      },
+      {
+        "month": "2025-09",
+        "share": 23.6
+      },
+      {
+        "month": "2025-10",
+        "share": 26.9
+      },
+      {
+        "month": "2025-11",
+        "share": 28.1
+      },
+      {
+        "month": "2025-12",
+        "share": 25.9
+      },
+      {
+        "month": "2026-01",
+        "share": 28.0
+      },
+      {
+        "month": "2026-02",
+        "share": 28.9
+      },
+      {
+        "month": "2026-03",
+        "share": 27.4
+      },
+      {
+        "month": "2026-04",
+        "share": 31.4
+      },
+      {
+        "month": "2026-05",
+        "share": 33.2
+      },
+      {
+        "month": "2026-06",
+        "share": 32.1
+      },
+      {
+        "month": "2026-07",
+        "share": 33.7
+      },
+      {
+        "month": "2026-08",
+        "share": 34.3
+      }
+    ],
+    "Trailhead": [
+      {
+        "month": "2024-09",
+        "share": 12.4
+      },
+      {
+        "month": "2024-10",
+        "share": 12.9
+      },
+      {
+        "month": "2024-11",
+        "share": 12.4
+      },
+      {
+        "month": "2024-12",
+        "share": 12.6
+      },
+      {
+        "month": "2025-01",
+        "share": 12.3
+      },
+      {
+        "month": "2025-02",
+        "share": 13.0
+      },
+      {
+        "month": "2025-03",
+        "share": 12.2
+      },
+      {
+        "month": "2025-04",
+        "share": 12.9
+      },
+      {
+        "month": "2025-05",
+        "share": 10.8
+      },
+      {
+        "month": "2025-06",
+        "share": 11.2
+      },
+      {
+        "month": "2025-07",
+        "share": 12.1
+      },
+      {
+        "month": "2025-08",
+        "share": 10.9
+      },
+      {
+        "month": "2025-09",
+        "share": 10.3
+      },
+      {
+        "month": "2025-10",
+        "share": 10.7
+      },
+      {
+        "month": "2025-11",
+        "share": 10.4
+      },
+      {
+        "month": "2025-12",
+        "share": 10.8
+      },
+      {
+        "month": "2026-01",
+        "share": 10.1
+      },
+      {
+        "month": "2026-02",
+        "share": 10.2
+      },
+      {
+        "month": "2026-03",
+        "share": 10.6
+      },
+      {
+        "month": "2026-04",
+        "share": 10.9
+      },
+      {
+        "month": "2026-05",
+        "share": 8.6
+      },
+      {
+        "month": "2026-06",
+        "share": 9.7
+      },
+      {
+        "month": "2026-07",
+        "share": 9.6
+      },
+      {
+        "month": "2026-08",
+        "share": 9.4
+      }
+    ],
+    "VitalCrunch": [
+      {
+        "month": "2024-09",
+        "share": 18.4
+      },
+      {
+        "month": "2024-10",
+        "share": 18.7
+      },
+      {
+        "month": "2024-11",
+        "share": 21.3
+      },
+      {
+        "month": "2024-12",
+        "share": 19.4
+      },
+      {
+        "month": "2025-01",
+        "share": 18.5
+      },
+      {
+        "month": "2025-02",
+        "share": 18.6
+      },
+      {
+        "month": "2025-03",
+        "share": 20.2
+      },
+      {
+        "month": "2025-04",
+        "share": 16.5
+      },
+      {
+        "month": "2025-05",
+        "share": 19.5
+      },
+      {
+        "month": "2025-06",
+        "share": 16.9
+      },
+      {
+        "month": "2025-07",
+        "share": 18.9
+      },
+      {
+        "month": "2025-08",
+        "share": 19.1
+      },
+      {
+        "month": "2025-09",
+        "share": 16.9
+      },
+      {
+        "month": "2025-10",
+        "share": 17.3
+      },
+      {
+        "month": "2025-11",
+        "share": 16.3
+      },
+      {
+        "month": "2025-12",
+        "share": 16.1
+      },
+      {
+        "month": "2026-01",
+        "share": 15.4
+      },
+      {
+        "month": "2026-02",
+        "share": 15.4
+      },
+      {
+        "month": "2026-03",
+        "share": 16.6
+      },
+      {
+        "month": "2026-04",
+        "share": 15.4
+      },
+      {
+        "month": "2026-05",
+        "share": 15.0
+      },
+      {
+        "month": "2026-06",
+        "share": 16.6
+      },
+      {
+        "month": "2026-07",
+        "share": 15.2
+      },
+      {
+        "month": "2026-08",
+        "share": 15.6
+      }
+    ]
+  },
+  "units_series": {
+    "IronFuel": [
+      {
+        "month": "2024-09",
+        "units": 69377
+      },
+      {
+        "month": "2024-10",
+        "units": 70469
+      },
+      {
+        "month": "2024-11",
+        "units": 63202
+      },
+      {
+        "month": "2024-12",
+        "units": 57557
+      },
+      {
+        "month": "2025-01",
+        "units": 82639
+      },
+      {
+        "month": "2025-02",
+        "units": 69448
+      },
+      {
+        "month": "2025-03",
+        "units": 67734
+      },
+      {
+        "month": "2025-04",
+        "units": 66895
+      },
+      {
+        "month": "2025-05",
+        "units": 64444
+      },
+      {
+        "month": "2025-06",
+        "units": 74397
+      },
+      {
+        "month": "2025-07",
+        "units": 58428
+      },
+      {
+        "month": "2025-08",
+        "units": 66092
+      },
+      {
+        "month": "2025-09",
+        "units": 66597
+      },
+      {
+        "month": "2025-10",
+        "units": 62816
+      },
+      {
+        "month": "2025-11",
+        "units": 63256
+      },
+      {
+        "month": "2025-12",
+        "units": 60225
+      },
+      {
+        "month": "2026-01",
+        "units": 70290
+      },
+      {
+        "month": "2026-02",
+        "units": 68129
+      },
+      {
+        "month": "2026-03",
+        "units": 65002
+      },
+      {
+        "month": "2026-04",
+        "units": 57074
+      },
+      {
+        "month": "2026-05",
+        "units": 65330
+      },
+      {
+        "month": "2026-06",
+        "units": 62405
+      },
+      {
+        "month": "2026-07",
+        "units": 61792
+      },
+      {
+        "month": "2026-08",
+        "units": 58661
+      }
+    ],
+    "PowerPeak": [
+      {
+        "month": "2024-09",
+        "units": 55704
+      },
+      {
+        "month": "2024-10",
+        "units": 54636
+      },
+      {
+        "month": "2024-11",
+        "units": 57081
+      },
+      {
+        "month": "2024-12",
+        "units": 53771
+      },
+      {
+        "month": "2025-01",
+        "units": 61018
+      },
+      {
+        "month": "2025-02",
+        "units": 59383
+      },
+      {
+        "month": "2025-03",
+        "units": 55767
+      },
+      {
+        "month": "2025-04",
+        "units": 61960
+      },
+      {
+        "month": "2025-05",
+        "units": 58289
+      },
+      {
+        "month": "2025-06",
+        "units": 69393
+      },
+      {
+        "month": "2025-07",
+        "units": 64213
+      },
+      {
+        "month": "2025-08",
+        "units": 54842
+      },
+      {
+        "month": "2025-09",
+        "units": 67381
+      },
+      {
+        "month": "2025-10",
+        "units": 57193
+      },
+      {
+        "month": "2025-11",
+        "units": 60052
+      },
+      {
+        "month": "2025-12",
+        "units": 55662
+      },
+      {
+        "month": "2026-01",
+        "units": 73371
+      },
+      {
+        "month": "2026-02",
+        "units": 68499
+      },
+      {
+        "month": "2026-03",
+        "units": 65872
+      },
+      {
+        "month": "2026-04",
+        "units": 66764
+      },
+      {
+        "month": "2026-05",
+        "units": 62574
+      },
+      {
+        "month": "2026-06",
+        "units": 73447
+      },
+      {
+        "month": "2026-07",
+        "units": 70955
+      },
+      {
+        "month": "2026-08",
+        "units": 66118
+      }
+    ],
+    "Summit Bars": [
+      {
+        "month": "2024-09",
+        "units": 44552
+      },
+      {
+        "month": "2024-10",
+        "units": 47025
+      },
+      {
+        "month": "2024-11",
+        "units": 46022
+      },
+      {
+        "month": "2024-12",
+        "units": 40609
+      },
+      {
+        "month": "2025-01",
+        "units": 54846
+      },
+      {
+        "month": "2025-02",
+        "units": 52033
+      },
+      {
+        "month": "2025-03",
+        "units": 47393
+      },
+      {
+        "month": "2025-04",
+        "units": 51536
+      },
+      {
+        "month": "2025-05",
+        "units": 59755
+      },
+      {
+        "month": "2025-06",
+        "units": 70348
+      },
+      {
+        "month": "2025-07",
+        "units": 60351
+      },
+      {
+        "month": "2025-08",
+        "units": 66306
+      },
+      {
+        "month": "2025-09",
+        "units": 64343
+      },
+      {
+        "month": "2025-10",
+        "units": 71536
+      },
+      {
+        "month": "2025-11",
+        "units": 76551
+      },
+      {
+        "month": "2025-12",
+        "units": 63686
+      },
+      {
+        "month": "2026-01",
+        "units": 86697
+      },
+      {
+        "month": "2026-02",
+        "units": 86707
+      },
+      {
+        "month": "2026-03",
+        "units": 78618
+      },
+      {
+        "month": "2026-04",
+        "units": 91948
+      },
+      {
+        "month": "2026-05",
+        "units": 98260
+      },
+      {
+        "month": "2026-06",
+        "units": 104849
+      },
+      {
+        "month": "2026-07",
+        "units": 107905
+      },
+      {
+        "month": "2026-08",
+        "units": 105152
+      }
+    ],
+    "Trailhead": [
+      {
+        "month": "2024-09",
+        "units": 30407
+      },
+      {
+        "month": "2024-10",
+        "units": 32576
+      },
+      {
+        "month": "2024-11",
+        "units": 30999
+      },
+      {
+        "month": "2024-12",
+        "units": 28158
+      },
+      {
+        "month": "2025-01",
+        "units": 35129
+      },
+      {
+        "month": "2025-02",
+        "units": 34373
+      },
+      {
+        "month": "2025-03",
+        "units": 30848
+      },
+      {
+        "month": "2025-04",
+        "units": 32878
+      },
+      {
+        "month": "2025-05",
+        "units": 28426
+      },
+      {
+        "month": "2025-06",
+        "units": 33285
+      },
+      {
+        "month": "2025-07",
+        "units": 32014
+      },
+      {
+        "month": "2025-08",
+        "units": 29032
+      },
+      {
+        "month": "2025-09",
+        "units": 27927
+      },
+      {
+        "month": "2025-10",
+        "units": 28612
+      },
+      {
+        "month": "2025-11",
+        "units": 28449
+      },
+      {
+        "month": "2025-12",
+        "units": 26436
+      },
+      {
+        "month": "2026-01",
+        "units": 31305
+      },
+      {
+        "month": "2026-02",
+        "units": 30506
+      },
+      {
+        "month": "2026-03",
+        "units": 30329
+      },
+      {
+        "month": "2026-04",
+        "units": 31833
+      },
+      {
+        "month": "2026-05",
+        "units": 25462
+      },
+      {
+        "month": "2026-06",
+        "units": 31824
+      },
+      {
+        "month": "2026-07",
+        "units": 30689
+      },
+      {
+        "month": "2026-08",
+        "units": 28971
+      }
+    ],
+    "VitalCrunch": [
+      {
+        "month": "2024-09",
+        "units": 45085
+      },
+      {
+        "month": "2024-10",
+        "units": 47004
+      },
+      {
+        "month": "2024-11",
+        "units": 53357
+      },
+      {
+        "month": "2024-12",
+        "units": 43342
+      },
+      {
+        "month": "2025-01",
+        "units": 53041
+      },
+      {
+        "month": "2025-02",
+        "units": 49042
+      },
+      {
+        "month": "2025-03",
+        "units": 51165
+      },
+      {
+        "month": "2025-04",
+        "units": 42024
+      },
+      {
+        "month": "2025-05",
+        "units": 51201
+      },
+      {
+        "month": "2025-06",
+        "units": 50265
+      },
+      {
+        "month": "2025-07",
+        "units": 50070
+      },
+      {
+        "month": "2025-08",
+        "units": 50978
+      },
+      {
+        "month": "2025-09",
+        "units": 45933
+      },
+      {
+        "month": "2025-10",
+        "units": 46138
+      },
+      {
+        "month": "2025-11",
+        "units": 44492
+      },
+      {
+        "month": "2025-12",
+        "units": 39667
+      },
+      {
+        "month": "2026-01",
+        "units": 47567
+      },
+      {
+        "month": "2026-02",
+        "units": 46245
+      },
+      {
+        "month": "2026-03",
+        "units": 47614
+      },
+      {
+        "month": "2026-04",
+        "units": 45123
+      },
+      {
+        "month": "2026-05",
+        "units": 44462
+      },
+      {
+        "month": "2026-06",
+        "units": 54347
+      },
+      {
+        "month": "2026-07",
+        "units": 48475
+      },
+      {
+        "month": "2026-08",
+        "units": 47964
+      }
+    ]
+  },
+  "revenue_series": {
+    "IronFuel": [
+      {
+        "month": "2024-09",
+        "revenue": 150173.0
+      },
+      {
+        "month": "2024-10",
+        "revenue": 150265.0
+      },
+      {
+        "month": "2024-11",
+        "revenue": 137506.0
+      },
+      {
+        "month": "2024-12",
+        "revenue": 124315.0
+      },
+      {
+        "month": "2025-01",
+        "revenue": 176679.0
+      },
+      {
+        "month": "2025-02",
+        "revenue": 148386.0
+      },
+      {
+        "month": "2025-03",
+        "revenue": 143269.0
+      },
+      {
+        "month": "2025-04",
+        "revenue": 143873.0
+      },
+      {
+        "month": "2025-05",
+        "revenue": 139839.0
+      },
+      {
+        "month": "2025-06",
+        "revenue": 160053.0
+      },
+      {
+        "month": "2025-07",
+        "revenue": 127484.0
+      },
+      {
+        "month": "2025-08",
+        "revenue": 142673.0
+      },
+      {
+        "month": "2025-09",
+        "revenue": 144126.0
+      },
+      {
+        "month": "2025-10",
+        "revenue": 134910.0
+      },
+      {
+        "month": "2025-11",
+        "revenue": 137024.0
+      },
+      {
+        "month": "2025-12",
+        "revenue": 131691.0
+      },
+      {
+        "month": "2026-01",
+        "revenue": 148762.0
+      },
+      {
+        "month": "2026-02",
+        "revenue": 146849.0
+      },
+      {
+        "month": "2026-03",
+        "revenue": 140056.0
+      },
+      {
+        "month": "2026-04",
+        "revenue": 124649.0
+      },
+      {
+        "month": "2026-05",
+        "revenue": 142572.0
+      },
+      {
+        "month": "2026-06",
+        "revenue": 132576.0
+      },
+      {
+        "month": "2026-07",
+        "revenue": 134534.0
+      },
+      {
+        "month": "2026-08",
+        "revenue": 125658.0
+      }
+    ],
+    "PowerPeak": [
+      {
+        "month": "2024-09",
+        "revenue": 113791.0
+      },
+      {
+        "month": "2024-10",
+        "revenue": 112469.0
+      },
+      {
+        "month": "2024-11",
+        "revenue": 117925.0
+      },
+      {
+        "month": "2024-12",
+        "revenue": 110239.0
+      },
+      {
+        "month": "2025-01",
+        "revenue": 124873.0
+      },
+      {
+        "month": "2025-02",
+        "revenue": 122361.0
+      },
+      {
+        "month": "2025-03",
+        "revenue": 112934.0
+      },
+      {
+        "month": "2025-04",
+        "revenue": 127519.0
+      },
+      {
+        "month": "2025-05",
+        "revenue": 119068.0
+      },
+      {
+        "month": "2025-06",
+        "revenue": 142037.0
+      },
+      {
+        "month": "2025-07",
+        "revenue": 129529.0
+      },
+      {
+        "month": "2025-08",
+        "revenue": 112617.0
+      },
+      {
+        "month": "2025-09",
+        "revenue": 139091.0
+      },
+      {
+        "month": "2025-10",
+        "revenue": 115761.0
+      },
+      {
+        "month": "2025-11",
+        "revenue": 124439.0
+      },
+      {
+        "month": "2025-12",
+        "revenue": 113221.0
+      },
+      {
+        "month": "2026-01",
+        "revenue": 150647.0
+      },
+      {
+        "month": "2026-02",
+        "revenue": 140661.0
+      },
+      {
+        "month": "2026-03",
+        "revenue": 136099.0
+      },
+      {
+        "month": "2026-04",
+        "revenue": 137950.0
+      },
+      {
+        "month": "2026-05",
+        "revenue": 128939.0
+      },
+      {
+        "month": "2026-06",
+        "revenue": 150671.0
+      },
+      {
+        "month": "2026-07",
+        "revenue": 144903.0
+      },
+      {
+        "month": "2026-08",
+        "revenue": 136475.0
+      }
+    ],
+    "Summit Bars": [
+      {
+        "month": "2024-09",
+        "revenue": 105484.0
+      },
+      {
+        "month": "2024-10",
+        "revenue": 110532.0
+      },
+      {
+        "month": "2024-11",
+        "revenue": 108495.0
+      },
+      {
+        "month": "2024-12",
+        "revenue": 95990.0
+      },
+      {
+        "month": "2025-01",
+        "revenue": 126843.0
+      },
+      {
+        "month": "2025-02",
+        "revenue": 123806.0
+      },
+      {
+        "month": "2025-03",
+        "revenue": 112432.0
+      },
+      {
+        "month": "2025-04",
+        "revenue": 119603.0
+      },
+      {
+        "month": "2025-05",
+        "revenue": 140589.0
+      },
+      {
+        "month": "2025-06",
+        "revenue": 164402.0
+      },
+      {
+        "month": "2025-07",
+        "revenue": 142210.0
+      },
+      {
+        "month": "2025-08",
+        "revenue": 156851.0
+      },
+      {
+        "month": "2025-09",
+        "revenue": 150730.0
+      },
+      {
+        "month": "2025-10",
+        "revenue": 166178.0
+      },
+      {
+        "month": "2025-11",
+        "revenue": 179818.0
+      },
+      {
+        "month": "2025-12",
+        "revenue": 148868.0
+      },
+      {
+        "month": "2026-01",
+        "revenue": 205528.0
+      },
+      {
+        "month": "2026-02",
+        "revenue": 201317.0
+      },
+      {
+        "month": "2026-03",
+        "revenue": 181098.0
+      },
+      {
+        "month": "2026-04",
+        "revenue": 215065.0
+      },
+      {
+        "month": "2026-05",
+        "revenue": 224537.0
+      },
+      {
+        "month": "2026-06",
+        "revenue": 244839.0
+      },
+      {
+        "month": "2026-07",
+        "revenue": 254201.0
+      },
+      {
+        "month": "2026-08",
+        "revenue": 245840.0
+      }
+    ],
+    "Trailhead": [
+      {
+        "month": "2024-09",
+        "revenue": 65766.0
+      },
+      {
+        "month": "2024-10",
+        "revenue": 71433.0
+      },
+      {
+        "month": "2024-11",
+        "revenue": 69444.0
+      },
+      {
+        "month": "2024-12",
+        "revenue": 62209.0
+      },
+      {
+        "month": "2025-01",
+        "revenue": 77214.0
+      },
+      {
+        "month": "2025-02",
+        "revenue": 73679.0
+      },
+      {
+        "month": "2025-03",
+        "revenue": 67872.0
+      },
+      {
+        "month": "2025-04",
+        "revenue": 71219.0
+      },
+      {
+        "month": "2025-05",
+        "revenue": 61886.0
+      },
+      {
+        "month": "2025-06",
+        "revenue": 71693.0
+      },
+      {
+        "month": "2025-07",
+        "revenue": 71163.0
+      },
+      {
+        "month": "2025-08",
+        "revenue": 63703.0
+      },
+      {
+        "month": "2025-09",
+        "revenue": 61323.0
+      },
+      {
+        "month": "2025-10",
+        "revenue": 62658.0
+      },
+      {
+        "month": "2025-11",
+        "revenue": 62735.0
+      },
+      {
+        "month": "2025-12",
+        "revenue": 58006.0
+      },
+      {
+        "month": "2026-01",
+        "revenue": 67944.0
+      },
+      {
+        "month": "2026-02",
+        "revenue": 66355.0
+      },
+      {
+        "month": "2026-03",
+        "revenue": 67127.0
+      },
+      {
+        "month": "2026-04",
+        "revenue": 68648.0
+      },
+      {
+        "month": "2026-05",
+        "revenue": 55521.0
+      },
+      {
+        "month": "2026-06",
+        "revenue": 69795.0
+      },
+      {
+        "month": "2026-07",
+        "revenue": 67142.0
+      },
+      {
+        "month": "2026-08",
+        "revenue": 64626.0
+      }
+    ],
+    "VitalCrunch": [
+      {
+        "month": "2024-09",
+        "revenue": 86918.0
+      },
+      {
+        "month": "2024-10",
+        "revenue": 91823.0
+      },
+      {
+        "month": "2024-11",
+        "revenue": 102447.0
+      },
+      {
+        "month": "2024-12",
+        "revenue": 85441.0
+      },
+      {
+        "month": "2025-01",
+        "revenue": 102451.0
+      },
+      {
+        "month": "2025-02",
+        "revenue": 96219.0
+      },
+      {
+        "month": "2025-03",
+        "revenue": 100407.0
+      },
+      {
+        "month": "2025-04",
+        "revenue": 81933.0
+      },
+      {
+        "month": "2025-05",
+        "revenue": 101317.0
+      },
+      {
+        "month": "2025-06",
+        "revenue": 96691.0
+      },
+      {
+        "month": "2025-07",
+        "revenue": 98898.0
+      },
+      {
+        "month": "2025-08",
+        "revenue": 99872.0
+      },
+      {
+        "month": "2025-09",
+        "revenue": 90029.0
+      },
+      {
+        "month": "2025-10",
+        "revenue": 88922.0
+      },
+      {
+        "month": "2025-11",
+        "revenue": 85868.0
+      },
+      {
+        "month": "2025-12",
+        "revenue": 77093.0
+      },
+      {
+        "month": "2026-01",
+        "revenue": 93232.0
+      },
+      {
+        "month": "2026-02",
+        "revenue": 90694.0
+      },
+      {
+        "month": "2026-03",
+        "revenue": 92540.0
+      },
+      {
+        "month": "2026-04",
+        "revenue": 88280.0
+      },
+      {
+        "month": "2026-05",
+        "revenue": 86498.0
+      },
+      {
+        "month": "2026-06",
+        "revenue": 106090.0
+      },
+      {
+        "month": "2026-07",
+        "revenue": 95859.0
+      },
+      {
+        "month": "2026-08",
+        "revenue": 93634.0
+      }
+    ]
+  },
+  "leaderboard": [
+    {
+      "brand": "Summit Bars",
+      "share": 34.3,
+      "share_mom_delta_pts": 0.5,
+      "units": 105152,
+      "revenue": 245840.0,
+      "is_summit": true
+    },
+    {
+      "brand": "PowerPeak",
+      "share": 21.5,
+      "share_mom_delta_pts": -0.6,
+      "units": 66118,
+      "revenue": 136475.0,
+      "is_summit": false
+    },
+    {
+      "brand": "IronFuel",
+      "share": 19.1,
+      "share_mom_delta_pts": -0.2,
+      "units": 58661,
+      "revenue": 125658.0,
+      "is_summit": false
+    },
+    {
+      "brand": "VitalCrunch",
+      "share": 15.6,
+      "share_mom_delta_pts": 0.5,
+      "units": 47964,
+      "revenue": 93634.0,
+      "is_summit": false
+    },
+    {
+      "brand": "Trailhead",
+      "share": 9.4,
+      "share_mom_delta_pts": -0.2,
+      "units": 28971,
+      "revenue": 64626.0,
+      "is_summit": false
+    }
+  ],
+  "region_breakdown": [
+    {
+      "region": "Northeast",
+      "units": 96784,
+      "pct": 30.4
+    },
+    {
+      "region": "South",
+      "units": 86342,
+      "pct": 27.2
+    },
+    {
+      "region": "Midwest",
+      "units": 71397,
+      "pct": 22.5
+    },
+    {
+      "region": "West",
+      "units": 63383,
+      "pct": 19.9
+    }
+  ],
+  "channel_breakdown": [
+    {
+      "channel": "Grocery",
+      "units": 123501,
+      "pct": 38.8
+    },
+    {
+      "channel": "E-commerce",
+      "units": 94028,
+      "pct": 29.6
+    },
+    {
+      "channel": "Gym/Specialty",
+      "units": 57663,
+      "pct": 18.1
+    },
+    {
+      "channel": "Convenience",
+      "units": 42714,
+      "pct": 13.4
+    }
+  ],
+  "channel_index": [
+    {
+      "channel": "Grocery",
+      "summit_pct": 38.8,
+      "category_pct": 42.5
+    },
+    {
+      "channel": "E-commerce",
+      "summit_pct": 29.6,
+      "category_pct": 25.0
+    },
+    {
+      "channel": "Gym/Specialty",
+      "summit_pct": 18.1,
+      "category_pct": 16.1
+    },
+    {
+      "channel": "Convenience",
+      "summit_pct": 13.4,
+      "category_pct": 16.4
+    }
+  ],
+  "months": [
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08"
+  ],
+  "brands": [
+    "IronFuel",
+    "PowerPeak",
+    "Summit Bars",
+    "Trailhead",
+    "VitalCrunch"
+  ]
+}

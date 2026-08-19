@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Summit Bars — Smart Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg-base:#12161B;
+    --bg-panel:#1B2129;
+    --bg-panel-raised:#212A33;
+    --line:#2B3540;
+    --line-soft:#232C36;
+    --text-primary:#EDEFEA;
+    --text-muted:#8B96A3;
+    --text-faint:#5B6673;
+    --gold:#E8A33D;
+    --gold-bright:#F5B84E;
+    --gold-soft:rgba(232,163,61,0.14);
+    --gold-glow:rgba(232,163,61,0.35);
+    --teal:#3FA796;
+    --coral:#E85D6B;
+    --c2:#6C7E93;
+    --c3:#556274;
+    --c4:#7A8A7C;
+    --c5:#8C7A6B;
+    --radius:10px;
+    --radius-lg:16px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(232,163,61,0.05), transparent 60%),
+      var(--bg-base);
+    color:var(--text-primary);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px 80px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.7s var(--ease), transform 0.7s var(--ease);}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg,#161C23 0%, #12161B 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{
+    max-width:1240px;margin:0 auto;padding:44px 28px 40px;
+    position:relative;z-index:2;
+  }
+  .contour-svg{
+    position:absolute;top:0;left:-5%;width:110%;height:100%;
+    z-index:1;opacity:0.5;pointer-events:none;
+    animation:driftContour 40s ease-in-out infinite;
+  }
+  @keyframes driftContour{
+    0%,100%{ transform:translateX(0) translateY(0); }
+    50%{ transform:translateX(-1.5%) translateY(4px); }
+  }
+  .eyebrow-row{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:12px;margin-bottom:28px;
+  }
+  .brandmark{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;
+    color:var(--text-primary);letter-spacing:0.02em;
+  }
+  .brandmark svg{flex-shrink:0;filter:drop-shadow(0 0 6px var(--gold-glow));}
+  .smart-check-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);
+    background:var(--gold-soft);border:1px solid rgba(232,163,61,0.35);
+    padding:4px 10px;border-radius:20px;letter-spacing:0.06em;
+  }
+  .sample-badge{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted);
+    border:1px solid var(--line);padding:4px 10px;border-radius:20px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .sample-badge::before{
+    content:'';width:6px;height:6px;border-radius:50%;background:var(--coral);
+    display:inline-block;box-shadow:0 0 6px var(--coral);
+    animation:pulseDot 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseDot{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+
+  .hero-headline{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(30px,4.2vw,50px);line-height:1.08;letter-spacing:-0.01em;
+    max-width:820px;margin:0 0 14px;color:var(--text-primary);
+  }
+  .hero-headline .gold{
+    background:linear-gradient(90deg,var(--gold-bright),var(--gold) 60%,#c98a2e);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{
+    font-size:16px;color:var(--text-muted);max-width:620px;margin:0 0 18px;
+  }
+  .insight-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px;}
+  .chip{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-muted);
+    background:var(--bg-panel);border:1px solid var(--line);border-radius:20px;
+    padding:6px 12px;display:flex;align-items:center;gap:6px;
+    transition:border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .chip:hover{border-color:rgba(232,163,61,0.4);transform:translateY(-1px);}
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+
+  /* ---------------- KPI CARDS ---------------- */
+  .kpi-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:14px;
+    border-top:1px solid var(--line);padding-top:26px;
+  }
+  @media(max-width:980px){.kpi-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.kpi-grid{grid-template-columns:1fr;}}
+  .kpi-card{
+    background:var(--bg-panel);border:1px solid var(--line);border-radius:var(--radius-lg);
+    padding:16px 16px 14px;position:relative;overflow:hidden;
+    transition:transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+  }
+  .kpi-card:hover{
+    transform:translateY(-3px);
+    border-color:rgba(232,163,61,0.35);
+    box-shadow:0 10px 28px -12px rgba(0,0,0,0.5);
+  }
+  .kpi-card.primary{
+    background:linear-gradient(160deg, rgba(232,163,61,0.10), rgba(232,163,61,0.02));
+    border-color:rgba(232,163,61,0.3);
+  }
+  .kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .kpi-icon{
+    width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+    background:var(--bg-panel-raised);color:var(--text-muted);flex-shrink:0;
+  }
+  .kpi-card.primary .kpi-icon{background:rgba(232,163,61,0.18);color:var(--gold);}
+  .kpi-spark{width:64px;height:22px;flex-shrink:0;}
+  .kpi-num{
+    font-family:'IBM Plex Mono',monospace;font-weight:600;
+    font-size:25px;color:var(--text-primary);display:block;margin-bottom:3px;
+    letter-spacing:-0.01em;
+  }
+  .kpi-card.primary .kpi-num{color:var(--gold);}
+  .kpi-label{font-size:12px;color:var(--text-muted);margin-bottom:8px;}
+  .kpi-delta{
+    font-size:11px;font-family:'IBM Plex Mono',monospace;
+    display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;
+  }
+  .kpi-delta.pos{color:var(--teal);background:rgba(63,167,150,0.12);}
+  .kpi-delta.neg{color:var(--coral);background:rgba(232,93,107,0.12);}
+
+  /* ---------------- SECTIONS ---------------- */
+  section{margin-top:48px;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:16px;flex-wrap:wrap;gap:8px;
+  }
+  .section-title{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-title .idx{
+    font-family:'IBM Plex Mono',monospace;color:var(--text-faint);font-size:13px;
+  }
+  .section-note{font-size:12.5px;color:var(--text-muted);}
+
+  .grid-2{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;}
+  @media(max-width:860px){.grid-2{grid-template-columns:1fr;}}
+
+  .panel{
+    background:var(--bg-panel);border:1px solid var(--line);
+    border-radius:var(--radius-lg);padding:22px 22px 18px;
+    transition:border-color 0.3s var(--ease);
+  }
+  .panel:hover{border-color:#333f4c;}
+  .panel-head-row{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;}
+  .panel-title{font-size:13px;font-weight:600;color:var(--text-primary);margin:0 0 2px;}
+  .panel-sub{font-size:12px;color:var(--text-muted);margin:0;}
+  .chart-box{position:relative;width:100%;}
+
+  .toggle-pills{display:flex;gap:4px;background:var(--bg-panel-raised);border:1px solid var(--line);border-radius:9px;padding:3px;}
+  .toggle-pill{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted);
+    background:transparent;border:none;padding:6px 11px;border-radius:6px;cursor:pointer;
+    transition:background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toggle-pill.active{background:var(--gold);color:#1B1200;font-weight:600;}
+  .toggle-pill:not(.active):hover{color:var(--text-primary);}
+
+  /* ---------------- LEADERBOARD ---------------- */
+  .leaderboard{border-radius:var(--radius-lg);border:1px solid var(--line);overflow:hidden;background:var(--bg-panel);}
+  .lb-row{
+    display:grid;grid-template-columns:40px 1.4fr 2fr 90px 90px 110px;
+    align-items:center;gap:14px;padding:13px 20px;
+    border-bottom:1px solid var(--line-soft);
+    font-size:13.5px;
+    transition:background 0.2s var(--ease);
+  }
+  .lb-row:last-child{border-bottom:none;}
+  .lb-row.head{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.06em;
+    color:var(--text-faint);text-transform:uppercase;padding-top:14px;padding-bottom:14px;
+    background:var(--bg-panel-raised);
+  }
+  .lb-row.data:hover{background:var(--bg-panel-raised);}
+  .lb-row.summit{background:var(--gold-soft);}
+  .lb-row.summit:hover{background:rgba(232,163,61,0.20);}
+  .lb-rank-badge{
+    width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-muted);
+    background:var(--bg-panel-raised);border:1px solid var(--line);position:relative;
+  }
+  .lb-row.summit .lb-rank-badge{
+    background:var(--gold);color:#1B1200;font-weight:700;border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(232,163,61,0.18);
+  }
+  .lb-brand{display:flex;align-items:center;gap:9px;font-weight:500;}
+  .lb-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .lb-bar-track{background:var(--line-soft);border-radius:4px;height:8px;overflow:hidden;}
+  .lb-bar-fill{height:100%;border-radius:4px;width:0;transition:width 1s var(--ease);}
+  .lb-num{font-family:'IBM Plex Mono',monospace;text-align:right;}
+  .lb-tag{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;
+    padding:2px 8px;border-radius:20px;
+  }
+  .lb-tag.pos{color:var(--teal);background:rgba(63,167,150,0.12);}
+  .lb-tag.neg{color:var(--coral);background:rgba(232,93,107,0.12);}
+
+  /* ---------------- BREAKDOWN LISTS ---------------- */
+  .bd-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);}
+  .bd-row:last-child{border-bottom:none;}
+  .bd-label{width:120px;font-size:13px;color:var(--text-primary);flex-shrink:0;}
+  .bd-track{flex:1;background:var(--line-soft);border-radius:4px;height:9px;overflow:hidden;}
+  .bd-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#c98a2e,var(--gold));width:0;transition:width 1s var(--ease);}
+  .bd-pct{width:44px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--text-muted);flex-shrink:0;}
+
+  .idx-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13px;}
+  .idx-row:last-child{border-bottom:none;}
+  .idx-label{width:150px;flex-shrink:0;color:var(--text-primary);display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+  .idx-bars{flex:1;display:flex;flex-direction:column;gap:4px;}
+  .idx-bar-line{display:flex;align-items:center;gap:8px;}
+  .idx-bar-line .tag{width:56px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--text-faint);flex-shrink:0;}
+  .idx-track{flex:1;background:var(--line-soft);border-radius:3px;height:6px;overflow:hidden;}
+  .idx-fill{height:100%;border-radius:3px;width:0;transition:width 1s var(--ease);}
+  .idx-fill.summit{background:var(--gold);}
+  .idx-fill.cat{background:var(--c2);}
+  .idx-badge{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:1px 6px;border-radius:10px;
+  }
+  .idx-badge.over{color:var(--teal);background:rgba(63,167,150,0.14);}
+  .idx-badge.under{color:var(--text-faint);background:var(--bg-panel-raised);}
+
+  /* ---------------- FOOTER ---------------- */
+  footer{
+    margin-top:56px;border-top:1px solid var(--line);padding-top:22px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:12px;color:var(--text-faint);
+  }
+  footer code{background:var(--bg-panel-raised);padding:1px 5px;border-radius:4px;color:var(--text-muted);}
+  .legend-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);}
+  .legend-dot{width:9px;height:9px;border-radius:50%;}
+
+  @media(max-width:640px){
+    .lb-row{grid-template-columns:34px 1fr 1fr 70px;}
+    .lb-row .lb-num.rev-col{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <svg class="contour-svg" viewBox="0 0 1240 380" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-20,340 C180,300 280,360 420,300 C560,240 640,320 800,280 C960,240 1040,300 1260,260" stroke="#2B3540" stroke-width="1.4" fill="none"/>
+    <path d="M-20,300 C160,260 300,320 440,260 C580,200 660,280 820,240 C980,200 1060,260 1260,220" stroke="#2B3540" stroke-width="1.4" fill="none"/>
+    <path d="M-20,260 C150,220 320,280 460,220 C600,160 680,240 840,200 C1000,160 1080,220 1260,180" stroke="#333F4C" stroke-width="1.4" fill="none"/>
+    <path d="M-20,220 C140,180 340,240 480,180 C620,120 700,200 860,160 C1020,120 1100,180 1260,140" stroke="#333F4C" stroke-width="1.4" fill="none"/>
+    <path d="M-20,180 C130,140 360,200 500,140 C640,80 720,160 880,120 C1040,80 1120,140 1260,100" stroke="#3B4856" stroke-width="1.4" fill="none"/>
+    <path d="M-20,140 C120,100 380,160 520,100 C660,40 740,120 900,80 C1060,40 1140,100 1260,60" stroke="#3B4856" stroke-width="1.2" fill="none"/>
+    <path d="M-20,100 C110,60 400,120 540,60 C680,0 760,80 920,40 C1080,0 1160,60 1260,20" stroke="#42505F" stroke-width="1.2" fill="none"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="eyebrow-row">
+      <div class="brandmark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M2 16L7.5 6L11 12L13.5 7.5L18 16H2Z" fill="#E8A33D"/>
+        </svg>
+        SUMMIT FOODS &nbsp;·&nbsp; MARKETING
+      </div>
+      <div style="display:flex;gap:10px;">
+        <span class="smart-check-tag">SMART CHECK</span>
+        <span class="sample-badge" id="sampleBadge">SAMPLE DATA</span>
+      </div>
+    </div>
+
+    <h1 class="hero-headline" id="heroHeadline">Loading…</h1>
+    <p class="hero-sub" id="heroSub"></p>
+    <div class="insight-chips" id="insightChips"></div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="reveal">
+    <div class="section-head">
+      <div class="section-title"><span class="idx">01</span> Category performance, 24 months</div>
+      <div class="section-note">All tracked protein-bar brands</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head-row">
+        <div>
+          <p class="panel-title" id="chartPanelTitle">Category unit share</p>
+          <p class="panel-sub" id="chartPanelSub">Monthly share of category unit volume</p>
+        </div>
+        <div class="toggle-pills" id="metricToggle">
+          <button class="toggle-pill active" data-metric="share">Share %</button>
+          <button class="toggle-pill" data-metric="units">Units</button>
+          <button class="toggle-pill" data-metric="revenue">Revenue</button>
+        </div>
+      </div>
+      <div class="chart-box" style="height:360px;">
+        <canvas id="mainChart"></canvas>
+      </div>
+      <div class="legend-row" id="mainLegend"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-head">
+      <div class="section-title"><span class="idx">02</span> Latest-month leaderboard</div>
+      <div class="section-note" id="leaderboardNote"></div>
+    </div>
+    <div class="leaderboard">
+      <div class="lb-row head">
+        <span>#</span><span>Brand</span><span>Share</span><span style="text-align:right;">Units</span>
+        <span style="text-align:right;">MoM</span><span class="rev-col" style="text-align:right;">Revenue</span>
+      </div>
+      <div id="leaderboardBody"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-head">
+      <div class="section-title"><span class="idx">03</span> Where Summit is winning</div>
+      <div class="section-note">Trailing 3 months</div>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <p class="panel-title">Sales by region</p>
+        <p class="panel-sub" style="margin-bottom:14px;">Unit share of Summit's own volume, by region</p>
+        <div id="regionList"></div>
+      </div>
+      <div class="panel">
+        <p class="panel-title">Channel mix: Summit vs. category</p>
+        <p class="panel-sub" style="margin-bottom:14px;">Where Summit over- / under-indexes vs. the market</p>
+        <div id="channelIndexList"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div id="footerNote">Generated —</div>
+      <div style="margin-top:4px;">Rebuild with real data: drop your export into <code>data/sales_data.csv</code> and rerun <code>analyze.py</code> → <code>build_dashboard.py</code></div>
+    </div>
+    <div>Smart Check · Summit Foods internal use</div>
+  </footer>
+
+</div>
+
+<script>
+const DATA = __DASHBOARD_DATA__;
+const k = DATA.kpis;
+
+const BRAND_COLORS = {};
+(function assignColors(){
+  const palette = ['#6C7E93','#556274','#7A8A7C','#8C7A6B','#93A3B5','#4C5A6B'];
+  let i = 0;
+  DATA.brands.forEach(b=>{
+    if(b === k.brand){ BRAND_COLORS[b] = '#E8A33D'; }
+    else { BRAND_COLORS[b] = palette[i % palette.length]; i++; }
+  });
+})();
+
+function fmtInt(n){ return Math.round(n).toLocaleString('en-US'); }
+function fmtMoney(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function fmtPts(n){
+  if(n === null || n === undefined) return '—';
+  const s = n > 0 ? '+' : '';
+  return s + n.toFixed(1) + ' pts';
+}
+
+document.getElementById('sampleBadge').style.display = DATA.is_sample_data ? 'flex' : 'none';
+document.getElementById('footerNote').textContent = `Generated ${DATA.generated_at}` + (DATA.is_sample_data ? ' · placeholder/synthetic data for demo purposes' : '');
+
+const headline = document.getElementById('heroHeadline');
+if(k.rank_latest === 1){
+  headline.innerHTML = `${k.brand} is now the <span class="gold">#1 brand</span> in the protein-bar category.`;
+} else {
+  headline.innerHTML = `${k.brand} is closing in at <span class="gold">#${k.rank_latest}</span> in the protein-bar category.`;
+}
+document.getElementById('heroSub').textContent =
+  `${k.latest_month} snapshot — ${k.brand} holds ${k.share_latest}% category unit share` +
+  (k.became_category_leader ? `, and took the #1 spot in ${k.became_category_leader}.` : '.');
+
+const chips = [];
+chips.push(`${fmtPts(k.share_since_start_pts)} share since tracking began`);
+if(k.became_category_leader && k.overtook_brand) chips.push(`Overtook ${k.overtook_brand} in ${k.became_category_leader}`);
+if(k.share_yoy_delta_pts !== null) chips.push(`${fmtPts(k.share_yoy_delta_pts)} vs. 12 months ago`);
+const bestChannel = DATA.channel_index.slice().sort((a,b)=> (b.summit_pct - b.category_pct) - (a.summit_pct - a.category_pct))[0];
+if(bestChannel) chips.push(`Over-indexing in ${bestChannel.channel} (${bestChannel.summit_pct}% vs ${bestChannel.category_pct}% category)`);
+const chipsEl = document.getElementById('insightChips');
+chips.forEach(c=>{
+  const el = document.createElement('span');
+  el.className = 'chip';
+  el.innerHTML = `<span class="dot"></span>${c}`;
+  chipsEl.appendChild(el);
+});
+
+function sparklineSvg(values, color, w=64, h=22){
+  if(!values || values.length < 2) return '';
+  const min = Math.min(...values), max = Math.max(...values);
+  const range = (max - min) || 1;
+  const pts = values.map((v,i)=>{
+    const x = (i/(values.length-1)) * w;
+    const y = h - ((v-min)/range) * (h-4) - 2;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const lastX = w, lastY = h - ((values[values.length-1]-min)/range)*(h-4) - 2;
+  return `<svg class="kpi-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="2" fill="${color}"/>
+  </svg>`;
+}
+
+function animateNumber(el, target, {prefix='', suffix='', decimals=0, duration=900} = {}){
+  const start = 0;
+  const startTime = performance.now();
+  function tick(now){
+    const t = Math.min((now-startTime)/duration, 1);
+    const eased = 1 - Math.pow(1-t, 3);
+    const val = start + (target-start)*eased;
+    el.textContent = prefix + val.toLocaleString('en-US', {minimumFractionDigits:decimals, maximumFractionDigits:decimals}) + suffix;
+    if(t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const shareVals = DATA.share_series[k.brand].slice(-8).map(p=>p.share);
+const revVals = DATA.revenue_series[k.brand].slice(-8).map(p=>p.revenue);
+const unitVals = DATA.units_series[k.brand].slice(-8).map(p=>p.units);
+
+const ICONS = {
+  target: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="7" r="3" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="7" r="0.8" fill="currentColor"/></svg>',
+  trend: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1.5 10.5L5 6L7.5 8.5L12.5 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3H12.5V6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  box: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L12.5 4.5V9.5L7 12.5L1.5 9.5V4.5L7 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M1.5 4.5L7 7.5L12.5 4.5M7 7.5V12.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+  coin: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M7 4V10M8.6 5.3C8.6 4.6 7.9 4 7 4C6.1 4 5.4 4.6 5.4 5.3C5.4 6.9 8.6 6.1 8.6 7.7C8.6 8.4 7.9 9 7 9C6.1 9 5.4 8.4 5.4 7.7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>',
+  flag: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 1.5V12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M3 2L11 3.5L3 6.5V2Z" fill="currentColor"/></svg>',
+};
+
+const kpiCards = [
+  { icon:'target', primary:true, label:'Category share', target:k.share_latest, decimals:1, suffix:'%', delta:k.share_mom_delta_pts, deltaSuffix:'pts MoM', spark:shareVals },
+  { icon:'trend', label:'Share vs. 12mo ago', target:k.share_yoy_delta_pts, decimals:1, prefix: k.share_yoy_delta_pts>=0?'+':'', suffix:' pts', delta:null, spark:shareVals },
+  { icon:'box', label:'Units sold', target:k.units_latest, decimals:0, delta:k.units_mom_pct, deltaSuffix:'% MoM', spark:unitVals },
+  { icon:'coin', label:'Revenue', target:k.revenue_latest, decimals:0, prefix:'$', delta:k.revenue_mom_pct, deltaSuffix:'% MoM', spark:revVals },
+  { icon:'flag', label:'Category rank', target:k.rank_latest, decimals:0, prefix:'#', delta:null, static:true },
+];
+
+const kpiGrid = document.getElementById('kpiGrid');
+kpiCards.forEach(c=>{
+  const card = document.createElement('div');
+  card.className = 'kpi-card' + (c.primary ? ' primary' : '');
+  let deltaHtml = '';
+  if(c.delta !== null && c.delta !== undefined){
+    const cls = c.delta >= 0 ? 'pos' : 'neg';
+    const sign = c.delta >= 0 ? '+' : '';
+    deltaHtml = `<span class="kpi-delta ${cls}">${sign}${c.delta.toFixed(1)} ${c.deltaSuffix}</span>`;
+  }
+  const sparkHtml = c.spark ? sparklineSvg(c.spark, c.primary ? '#E8A33D' : '#6C7E93') : '';
+  card.innerHTML = `
+    <div class="kpi-top">
+      <span class="kpi-icon">${ICONS[c.icon]}</span>
+      ${sparkHtml}
+    </div>
+    <span class="kpi-num" data-target="${c.target}" data-prefix="${c.prefix||''}" data-suffix="${c.suffix||''}" data-decimals="${c.decimals}">${c.static ? (c.prefix||'')+c.target : '0'}</span>
+    <div class="kpi-label">${c.label}</div>
+    ${deltaHtml}
+  `;
+  kpiGrid.appendChild(card);
+});
+
+document.getElementById('leaderboardNote').textContent = k.latest_month;
+const lbBody = document.getElementById('leaderboardBody');
+const maxShare = Math.max(...DATA.leaderboard.map(r=>r.share));
+DATA.leaderboard.forEach((row, i)=>{
+  const div = document.createElement('div');
+  div.className = 'lb-row data' + (row.is_summit ? ' summit' : '');
+  const deltaCls = row.share_mom_delta_pts >= 0 ? 'pos' : 'neg';
+  const deltaSign = row.share_mom_delta_pts >= 0 ? '+' : '';
+  const rankGlyph = (row.is_summit && i === 0)
+    ? '<svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M3 1.5V12.5" stroke="#1B1200" stroke-width="1.5" stroke-linecap="round"/><path d="M3 2L11 3.5L3 6.5V2Z" fill="#1B1200"/></svg>'
+    : (i+1);
+  div.innerHTML = `
+    <span class="lb-rank-badge">${rankGlyph}</span>
+    <span class="lb-brand"><span class="lb-dot" style="background:${BRAND_COLORS[row.brand]}"></span>${row.brand}</span>
+    <span>
+      <div class="lb-bar-track"><div class="lb-bar-fill" data-w="${(row.share/maxShare*100).toFixed(0)}" style="background:${BRAND_COLORS[row.brand]}"></div></div>
+    </span>
+    <span class="lb-num">${fmtInt(row.units)}</span>
+    <span class="lb-num"><span class="lb-tag ${deltaCls}">${deltaSign}${row.share_mom_delta_pts.toFixed(1)}pt</span></span>
+    <span class="lb-num rev-col">${fmtMoney(row.revenue)}</span>
+  `;
+  lbBody.appendChild(div);
+});
+
+const regionList = document.getElementById('regionList');
+const maxRegion = Math.max(...DATA.region_breakdown.map(r=>r.pct));
+DATA.region_breakdown.forEach(r=>{
+  const div = document.createElement('div');
+  div.className = 'bd-row';
+  div.innerHTML = `
+    <span class="bd-label">${r.region}</span>
+    <span class="bd-track"><span class="bd-fill" data-w="${(r.pct/maxRegion*100).toFixed(0)}"></span></span>
+    <span class="bd-pct">${r.pct}%</span>
+  `;
+  regionList.appendChild(div);
+});
+
+const channelList = document.getElementById('channelIndexList');
+const maxChan = Math.max(...DATA.channel_index.flatMap(c=>[c.summit_pct, c.category_pct]));
+DATA.channel_index.forEach(c=>{
+  const div = document.createElement('div');
+  div.className = 'idx-row';
+  const over = c.summit_pct > c.category_pct;
+  const badge = over
+    ? `<span class="idx-badge over">OVER-INDEX</span>`
+    : `<span class="idx-badge under">under-index</span>`;
+  div.innerHTML = `
+    <span class="idx-label">${c.channel}${badge}</span>
+    <span class="idx-bars">
+      <span class="idx-bar-line"><span class="tag">SUMMIT</span><span class="idx-track"><span class="idx-fill summit" data-w="${(c.summit_pct/maxChan*100).toFixed(0)}"></span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);width:34px;">${c.summit_pct}%</span></span>
+      <span class="idx-bar-line"><span class="tag">CATEGORY</span><span class="idx-track"><span class="idx-fill cat" data-w="${(c.category_pct/maxChan*100).toFixed(0)}"></span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted);width:34px;">${c.category_pct}%</span></span>
+    </span>
+  `;
+  channelList.appendChild(div);
+});
+
+function activateFills(root){
+  root.querySelectorAll('[data-w]').forEach(el=>{ el.style.width = el.getAttribute('data-w') + '%'; });
+  root.querySelectorAll('.kpi-num[data-target]').forEach(el=>{
+    if(el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = parseFloat(el.getAttribute('data-target'));
+    animateNumber(el, target, {
+      prefix: el.getAttribute('data-prefix')||'',
+      suffix: el.getAttribute('data-suffix')||'',
+      decimals: parseInt(el.getAttribute('data-decimals')||'0',10)
+    });
+  });
+}
+activateFills(document.getElementById('kpiGrid'));
+
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        activateFills(entry.target);
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el=>{ el.classList.add('in-view'); activateFills(el); });
+}
+
+if (typeof Chart === 'undefined') {
+  document.querySelectorAll('.chart-box').forEach(box=>{
+    box.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#5B6673;font-size:13px;text-align:center;padding:20px;">Chart.js couldn\'t load from the CDN (no internet connection). All other data on this page is unaffected — reconnect and refresh to see the chart.</div>';
+  });
+} else {
+
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.color = '#8B96A3';
+Chart.defaults.borderColor = '#2B3540';
+
+const months = DATA.months;
+const crossoverIdx = k.became_category_leader_key ? months.indexOf(k.became_category_leader_key) : -1;
+
+const flagPlugin = {
+  id:'flagPlugin',
+  afterDatasetsDraw(chart){
+    if(chart.config._metric !== 'share' || crossoverIdx < 0) return;
+    const dsIdx = chart.data.datasets.findIndex(d=>d.label===k.brand);
+    const meta = chart.getDatasetMeta(dsIdx);
+    if(!meta || !meta.data[crossoverIdx]) return;
+    const pt = meta.data[crossoverIdx];
+    const {ctx, chartArea} = chart;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(232,163,61,0.45)';
+    ctx.setLineDash([3,3]);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pt.x, chartArea.top);
+    ctx.lineTo(pt.x, chartArea.bottom);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const fx = pt.x, fy = chartArea.top + 14;
+    ctx.beginPath();
+    ctx.moveTo(fx, fy-10); ctx.lineTo(fx, fy+12);
+    ctx.lineWidth = 1.4; ctx.strokeStyle = '#E8A33D'; ctx.stroke();
+    ctx.fillStyle = '#E8A33D';
+    ctx.beginPath();
+    ctx.moveTo(fx, fy-9); ctx.lineTo(fx+13, fy-5); ctx.lineTo(fx, fy-1); ctx.closePath();
+    ctx.fill();
+    ctx.font = "10.5px 'IBM Plex Mono', monospace";
+    ctx.fillStyle = '#E8A33D';
+    ctx.textAlign = 'left';
+    ctx.fillText('Took #1', fx+5, fy+24);
+    ctx.restore();
+  }
+};
+
+function buildDatasets(metric){
+  const seriesMap = metric === 'share' ? DATA.share_series : metric === 'units' ? DATA.units_series : DATA.revenue_series;
+  const key = metric === 'share' ? 'share' : metric === 'units' ? 'units' : 'revenue';
+  return DATA.brands
+    .slice()
+    .sort((a,b)=> (a===k.brand? 1 : b===k.brand? -1 : 0))
+    .map(b=>{
+      const isSummit = b === k.brand;
+      return {
+        label: b,
+        data: seriesMap[b].map(p=>p[key]),
+        borderColor: BRAND_COLORS[b],
+        backgroundColor: isSummit ? 'rgba(232,163,61,0.12)' : 'transparent',
+        borderWidth: isSummit ? 3 : 1.5,
+        pointRadius: 0,
+        pointHoverRadius: 4,
+        pointHoverBackgroundColor: BRAND_COLORS[b],
+        tension: 0.35,
+        fill: isSummit,
+        order: isSummit ? 1 : 2,
+      };
+    });
+}
+
+const METRIC_META = {
+  share: { title:'Category unit share', sub:'Monthly share of category unit volume', yFmt:v=>v+'%', tipFmt:v=>v.toFixed(1)+'%', axisLabel:'Category unit share' },
+  units: { title:'Unit volume', sub:'Monthly units sold, all brands', yFmt:v=>(v/1000)+'k', tipFmt:v=>fmtInt(v)+' units', axisLabel:'Units sold' },
+  revenue: { title:'Revenue', sub:'Monthly revenue, all brands', yFmt:v=>'$'+(v/1000)+'k', tipFmt:v=>fmtMoney(v), axisLabel:'Revenue' },
+};
+
+const ctx = document.getElementById('mainChart');
+const mainChart = new Chart(ctx, {
+  type:'line',
+  data:{ labels: months, datasets: buildDatasets('share') },
+  plugins:[flagPlugin],
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    interaction:{ mode:'index', intersect:false },
+    plugins:{
+      legend:{ display:false },
+      tooltip:{
+        backgroundColor:'#1B2129', borderColor:'#2B3540', borderWidth:1,
+        titleFont:{family:"'IBM Plex Mono', monospace", size:11},
+        bodyFont:{family:"'IBM Plex Mono', monospace", size:11},
+        padding:10,
+        callbacks:{ label: (c)=> `${c.dataset.label}: ${METRIC_META.share.tipFmt(c.parsed.y)}` }
+      }
+    },
+    scales:{
+      x:{ grid:{ color:'#20272F' }, ticks:{ maxRotation:0, autoSkip:true, maxTicksLimit:8, font:{size:11} } },
+      y:{ grid:{ color:'#20272F' }, ticks:{ callback:METRIC_META.share.yFmt, font:{size:11} }, title:{ display:true, text:METRIC_META.share.axisLabel, color:'#5B6673', font:{size:11} } }
+    }
+  }
+});
+mainChart.config._metric = 'share';
+
+document.getElementById('metricToggle').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.toggle-pill');
+  if(!btn) return;
+  const metric = btn.getAttribute('data-metric');
+  document.querySelectorAll('.toggle-pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  const meta = METRIC_META[metric];
+  document.getElementById('chartPanelTitle').textContent = meta.title;
+  document.getElementById('chartPanelSub').textContent = meta.sub;
+  mainChart.data.datasets = buildDatasets(metric);
+  mainChart.config._metric = metric;
+  mainChart.options.scales.y.ticks.callback = meta.yFmt;
+  mainChart.options.scales.y.title.text = meta.axisLabel;
+  mainChart.options.plugins.tooltip.callbacks.label = (c)=> `${c.dataset.label}: ${meta.tipFmt(c.parsed.y)}`;
+  mainChart.update();
+});
+
+const legendEl = document.getElementById('mainLegend');
+DATA.brands.forEach(b=>{
+  const item = document.createElement('div');
+  item.className = 'legend-item';
+  item.innerHTML = `<span class="legend-dot" style="background:${BRAND_COLORS[b]}"></span>${b}${b===k.brand?' (you)':''}`;
+  legendEl.appendChild(item);
+});
+
+}
+</script>
+</body>
+</html>
